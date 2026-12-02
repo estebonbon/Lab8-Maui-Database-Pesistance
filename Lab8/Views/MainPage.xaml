@@ -1,35 +1,74 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:models="clr-namespace:Lab8.Models"
-             x:Class="Lab8.Views.MainPage">
+<ContentPage
+    x:Class="Lab8.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Lab8.Models"
+    xmlns:vm="clr-namespace:Lab8.ViewModels"
+    x:DataType="vm:MainViewModel">
 
-    <Grid RowDefinitions="100,200,100,*">
-        <Label Text="Employee Search" Style="{StaticResource Headline}" Grid.Row="0"/>
+    <Grid
+        Padding="25"
+        RowDefinitions="Auto,Auto,Auto,*"
+        RowSpacing="20">
+        <Label
+            Grid.Row="0"
+            Style="{StaticResource Headline}"
+            Text="Employee Search" />
 
-        <HorizontalStackLayout Grid.Row="1">
+        <HorizontalStackLayout
+            Grid.Row="1"
+            HorizontalOptions="Center"
+            Spacing="15">
 
-            <Label Text="Search SIN:" />
-            <Entry x:Name="EntrySin" Placeholder="000000000"/>
-            <Button Text="Search" Command="{Binding SearchCommand}" CommandParameter="{Binding Text, Source={Reference EntrySin}}"/>
+            <Label Text="Search SIN:" VerticalOptions="Center" />
+            <Entry
+                x:Name="EntrySin"
+                Placeholder="000000000"
+                Text="{Binding SearchSin, Mode=TwoWay}"
+                VerticalOptions="Center" />
+            <Button
+                Command="{Binding SearchCommand}"
+                CommandParameter="{Binding Text, Source={Reference EntrySin}}"
+                Text="Search" />
 
         </HorizontalStackLayout>
 
-        <Label Text="{Binding FoundEmployee, Mode=OneWay, StringFormat='Search Results: {0}'}" Style="{StaticResource SubHeadline}" Grid.Row="2"/>
+        <Label
+            Grid.Row="2"
+            Style="{StaticResource SubHeadline}"
+            Text="{Binding FoundEmployee, Mode=OneWay, StringFormat='Search Results: {0}'}" />
 
-        <CollectionView SelectionMode="None"
-                        EmptyView="No records to display."
-                        Grid.Row="3">
+        <!--  CollectionView will display the collection of Cats from the ViewModel.  -->
+        <!--  Each Item in the collection is one Cat instance. (DataType of the DataTemplate is Cat)  -->
+        <CollectionView
+            Grid.Row="3"
+            EmptyView="No records to display."
+            ItemsSource="{Binding Employees}"
+            SelectionMode="None">
 
-            <CollectionView.HeaderTemplate>
-                <DataTemplate>
-                    <Label Text="Employee Listing" Style="{StaticResource SubHeadline}" />
-                </DataTemplate>
-            </CollectionView.HeaderTemplate>
+            <CollectionView.Header>
+                <Label
+                    Margin="0,0,0,15"
+                    FontSize="24"
+                    HorizontalOptions="Fill"
+                    HorizontalTextAlignment="Start"
+                    Text="Employee Listing" />
+            </CollectionView.Header>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Employee">
-                    <Label Text="Employee Data Here"/>
+                    <Border
+                        Margin="0,5"
+                        Padding="15"
+                        Stroke="LightGray"
+                        StrokeShape="RoundRectangle 10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding FullName}" />
+                            <Label Text="{Binding SIN}" />
+                            <Label Text="{Binding HireDate, StringFormat='{0:d}'}" />
+                        </VerticalStackLayout>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 

@@ -5,13 +5,13 @@ using System.Text;
 
 namespace Lab8.Models
 {
-    [Table("Employees")]
+    [Table("Employee")]
     public class Employee
     {
         [PrimaryKey, AutoIncrement]
         public int ID { get; set; }
 
-        [NotNull] // SIN number cannot be left null
+        [NotNull, MaxLength(9)]// SIN number cannot be left null
         public string SIN { get; set; }
 
         public string FullName { get; set; }

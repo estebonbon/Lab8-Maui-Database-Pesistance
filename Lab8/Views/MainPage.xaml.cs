@@ -10,5 +10,10 @@ namespace Lab8.Views
             this.BindingContext = vm;
         }
 
+        //public MainPage(CatListViewModel clvm)
+        //{
+        //    InitializeComponent();
+        //    BindingContext = clvm;
+        //}
     }
 }

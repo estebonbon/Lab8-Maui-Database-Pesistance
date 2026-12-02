@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Lab8.ViewModels;
+using Lab8.Services;
 
 namespace Lab8
 {
@@ -21,6 +22,9 @@ namespace Lab8
 #endif
 
             builder.Services.AddSingleton<MainViewModel>();
+
+            //Register the DabaseService class with the dependency injection container, so that it can be injected into other classes that require it
+            builder.Services.AddSingleton<DatabaseService>();
 
             return builder.Build();
         }
