@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Lab8.Models"
+             x:Class="Lab8.Views.MainPage">
+
+    <Grid RowDefinitions="100,200,100,*">
+        <Label Text="Employee Search" Style="{StaticResource Headline}" Grid.Row="0"/>
+
+        <HorizontalStackLayout Grid.Row="1">
+
+            <Label Text="Search SIN:" />
+            <Entry x:Name="EntrySin" Placeholder="000000000"/>
+            <Button Text="Search" Command="{Binding SearchCommand}" CommandParameter="{Binding Text, Source={Reference EntrySin}}"/>
+
+        </HorizontalStackLayout>
+
+        <Label Text="{Binding FoundEmployee, Mode=OneWay, StringFormat='Search Results: {0}'}" Style="{StaticResource SubHeadline}" Grid.Row="2"/>
+
+        <CollectionView SelectionMode="None"
+                        EmptyView="No records to display."
+                        Grid.Row="3">
+
+            <CollectionView.HeaderTemplate>
+                <DataTemplate>
+                    <Label Text="Employee Listing" Style="{StaticResource SubHeadline}" />
+                </DataTemplate>
+            </CollectionView.HeaderTemplate>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Employee">
+                    <Label Text="Employee Data Here"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+
+</ContentPage>
